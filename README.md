@@ -81,7 +81,7 @@ Because the 2vinardo energy is linear in those TxT terms, we computed analytic p
 
 A failure analysis of that first stage showed that 20 of the remaining failures already had a native-like pose in the default 20-pose pool but ranked it below a decoy, while 29 had no native pose at all. We therefore mined all five default seeds for those 30 complexes, adding 2,449 candidates and native poses for 9 of them, and retrained the same 900 parameters with a hard-negative pairwise loss: each native-like pose must outrank the best decoy in its complex, rather than all decoys receiving equal weight. The merged second-stage table reached 81/131 official redocking, with five-fold cross-validation at 56/113 and 70/131 native-like poses on the full set. Because this is a moderate refinement of the same scoring function, the second-stage result was merged into submission 5 rather than kept as a separate submission.
 
-The two stages were evaluated with the same protocol: select the minimum-energy pose from the available candidates, re-dock each public complex with five seeds and retain the minimum-energy pose, then score the selected pose with OpenStructure (success = BiSyRMSD < 1.5 Å and lDDT-PLI > 0.8).
+The two stages were evaluated with the same protocol: select the minimum-energy pose from the available candidates, re-dock each public complex with five seeds and retain the minimum-energy pose, then score the selected pose with OpenStructure (success = BiSyRMSD < 1.5 Å and lDDT-PLI > 0.8). SuCOS is not used for pose selection for this submission. Pose selection is done entirely by energy predicted by the fine-tuned scoring function.
 
 | Evaluation | Stage 1 (ListNet) | Stage 2 (pairwise, merged) |
 | :--- | :---: | :---: |
@@ -126,4 +126,4 @@ Only public PDB entries, the challenge inputs, and public tools were used. No te
 | **S2** | per-ligand MCS template | top-energy model | 37% | 174/400 | 0.514 | 40.5% |
 | **S3** | per-ligand MCS template | SuCOS-based pose selection (0.5 kcal window) | 53% | 203/400 | 0.553 | 51.0% |
 | **S4** | per-ligand MCS template | SuCOS-based pose selection with $E - 5 \cdot \text{SuCOS}$ | 65% | 216/400 | 0.566 | ? |
-| **S5** | per-ligand MCS template | merged two-stage atom-pair scoring refinement | 62% | 198/400 | 0.547 | ? |
+| **S5** | per-ligand MCS template | Energy-based pose, scoring function finetuning | 62% | 198/400 | 0.547 | ? |
