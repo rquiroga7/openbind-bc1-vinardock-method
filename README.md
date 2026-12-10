@@ -98,7 +98,7 @@ Only public PDB entries, the challenge inputs, and public tools were used. No te
 
 | Submission | Receptor/Pocket | Pose Rule | Pub Redock | SuCOS > 0.55 | Median SuCOS | Leaderboard Success % |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| **S1** | single 29HN | lowest energy across 20 seeds | 39% | 133/400 | 0.460 | 36.5% |
+| **S1** | single 29HN | lowest energy across 20 seeds | 49% | 133/400 | 0.460 | 36.5% |
 | **S2** | per-ligand MCS template | top-energy model | 49% | 174/400 | 0.514 | 40.5% |
 | **S3** | — | SuCOS-based pose selection (0.5 kcal window) | 69% | 203/400 | 0.553 | 51.0% |
 | **S4** | — | SuCOS-based pose selection with $E - 5 \cdot \text{SuCOS}$ | 85% | 216/400 | 0.566 | ? |
