@@ -84,5 +84,5 @@ Only public PDB entries, the challenge inputs and public tools were used. No tes
 Submission	| Receptor/pocket	Pose rule|	pub redock | SuCOS > 0.55 |	Median SuCOS	|  Leaderboard Success %
 Submission 1|	single 29HN	lowest energy across 20 seeds| 39% |	133/400 |	0.460 |	36.5%
 Submission 2|	per-ligand MCS template	top-energy model | 49% |	174/400 |	0.514 |	40.5%
-Submission 3|	SuCOS based pose selection 0.5kcal window| 69% |  203/400 |	0.553 |	?
+Submission 3|	SuCOS based pose selection 0.5kcal window| 69% |  203/400 |	0.553 |	51.0%
 Submission 4|	SuCOS based pose selection with E-5*SuCOS| 85% |  216/400 |	0.566 |	?
