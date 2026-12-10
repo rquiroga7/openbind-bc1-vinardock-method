@@ -9,7 +9,7 @@
 ## OpenBind Blind Challenge 1 — Method Report
 *Zika virus NS2B–NS3 protease · structure-prediction track*
 
-This report covers our Vinardock-based submissions. Both are pure docking: no protein structure prediction, no co-folding, and no template transplantation. Vinardock is a new docking software based on AutoDock Vina, but with major improvements to both the scoring function and search algorithm, resulting in improved docking and scoring capabilities as well as a 100–400x speedup compared to Vina or GNINA.
+This report covers our Vinardock-based submissions. Both are pure docking: no protein structure prediction, no co-folding, and no template transplantation. Vinardock is a new docking software based on AutoDock Vina and the Vinardo scoring function, but with major improvements to both the scoring function (we use a beta version of a scoring function we call 2Vinardo) and search algorithm (we use a PSO-MC hybrid method), resulting in improved docking and scoring capabilities as well as a 100–400x speedup compared to Vina or GNINA.
 
 Since Vinardock has flexible protein sidechain capabilities that are not exhaustively tested yet, we proceeded to use Vinardock in a rigid-protein, flexible-ligand manner. We started by gathering public Zika virus NS2B–NS3 protease structures with ligand presence from the PDB.
 
