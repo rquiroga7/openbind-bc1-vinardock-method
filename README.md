@@ -9,7 +9,7 @@
 ## OpenBind Blind Challenge 1 — Method Report
 *Zika virus NS2B–NS3 protease · structure-prediction track*
 
-This report covers our Vinardock-based submissions. Both are pure docking: no protein structure prediction, no co-folding, and no template transplantation. Vinardock is a new docking software based on AutoDock Vina and the Vinardo scoring function, but with major improvements to both the scoring function (we use a beta version of a scoring function we call 2Vinardo) and search algorithm (we use a PSO-MC hybrid method), resulting in improved docking and scoring capabilities as well as a 100–400x speedup compared to Vina or GNINA.
+This report covers our Vinardock-based submissions. All submissions are pure docking: no protein structure prediction, no co-folding, and no template transplantation. Vinardock is a new docking software based on AutoDock Vina and the Vinardo scoring function, but with major improvements to both the scoring function (we use a beta version of a scoring function we call 2Vinardo) and search algorithm (we use a PSO-MC hybrid method), resulting in improved docking and scoring capabilities as well as a 100–400x speedup compared to Vina or GNINA.
 
 Since Vinardock has flexible protein sidechain capabilities that are not exhaustively tested yet, we proceeded to use Vinardock in a rigid-protein, flexible-ligand manner. We started by gathering public Zika virus NS2B–NS3 protease structures with ligand presence from the PDB.
 
@@ -53,7 +53,7 @@ Since we are using rigid docking, template selection seems to be key. For this s
   * Bond comparison: bond order
   * Ring matches ring only, complete rings only
   * Ranked by largest atom-count MCS, then bond count, then Morgan Tanimoto.
-  
+
   The selected template supplies its experimental receptor and a docking box. This is not template transplantation: no template ligand coordinate is copied into the challenge ligand.
 * **Box:** A fixed $25 \times 25 \times 25\text{ Å}$ cube centred on the centroid of the template’s MCS-matched ligand atoms. This centre depends only on the template and the MCS mapping, not on the challenge ligand’s input conformer. All template MCS atoms lie inside the cube.
 * **Ligand preparation:** Challenge SMILES $\rightarrow$ RDKit ETKDGv3/MMFF 3D SDF $\rightarrow$ Custom Open Babel (which includes a new PDBT format) at pH 7.4.
@@ -73,10 +73,29 @@ $$E = E_{\text{vinardock}} - 5 \cdot \text{SuCOS}$$
 
 where $\text{SuCOS} \in [0, 1]$.
 
-### 2.5. Submission 5 — 2Vinardo scoring function finetune
+### 2.5. Submission 5 — 2Vinardo scoring function refinement
 
 Next, we used the 131 public Zika NS2B–NS3 complexes for which experimental crystal poses were available. For each complex, we compared the experimental ligand pose with the top-1-energy vinardock pose, mapped every ligand and protein atom onto the 24 2vinardo atom types, and accumulated ligand–protein atom-pair distance distributions in short-range, long-range and H-bond-capable bins. This identified which type pairs were over- or under-represented in docked poses relative to experiment—most clearly, several N–O/N–N H-bond pairs were too frequent in docking, while some O–O and O–S pairs were under-represented. We then mapped every unique atom-type pair to the three TxT terms (short-range, long-range and H-bond), giving a 900-parameter vector (300 pairs × 3 terms) that controls the pair-specific scoring corrections.
-Because the 2vinardo energy is linear in those TxT terms, we computed analytic per-pose derivatives directly from the pair-distance kernel, rather than using finite differences. Each pose therefore became a feature vector describing how its energy would change under every TxT parameter. We formulated a differentiable ListNet ranking loss within each complex: native-like poses (direct-frame ligand RMSD < 1.5 Å to the crystal) should receive lower energy than decoy poses, with an L2 penalty and ±20% bounds around the original parameters. The loss was optimized with bounded BFGS using five-fold complex-level cross-validation; the best settings were temperature 0.5 kcal/mol and regularization λ = 1. The selected parameter set was first used to re-rank existing docked poses, then used to re-dock the 131 complexes with five seeds and minimum-energy selection, reproducing the re-ranked result at 72/131 official redocking success. Finally, the same optimized TxT table was applied to the blind MCS poses, selecting the lowest PoseBusters-valid energy pose for submission 5 without any explicit SuCOS term.
+
+Because the 2vinardo energy is linear in those TxT terms, we computed analytic per-pose derivatives directly from the pair-distance kernel, rather than using finite differences. Each pose therefore became a feature vector describing how its energy would change under every TxT parameter. We first formulated a differentiable ListNet ranking loss within each complex: native-like poses (direct-frame ligand RMSD < 1.5 Å to the crystal) should receive lower energy than decoy poses, with an L2 penalty and ±20% bounds around the original parameters. This first-stage loss was optimized with bounded BFGS using five-fold complex-level cross-validation; the best settings were temperature 0.5 kcal/mol and regularization λ = 1. The resulting table reached 72/131 official redocking, both by re-ranking existing docked poses and by re-docking the 131 complexes with five seeds and minimum-energy selection.
+
+A failure analysis of that first stage showed that 20 of the remaining failures already had a native-like pose in the default 20-pose pool but ranked it below a decoy, while 29 had no native pose at all. We therefore mined all five default seeds for those 30 complexes, adding 2,449 candidates and native poses for 9 of them, and retrained the same 900 parameters with a hard-negative pairwise loss: each native-like pose must outrank the best decoy in its complex, rather than all decoys receiving equal weight. The merged second-stage table reached 81/131 official redocking, with five-fold cross-validation at 56/113 and 70/131 native-like poses on the full set. Because this is a moderate refinement of the same scoring function, the second-stage result was merged into submission 5 rather than kept as a separate submission.
+
+The two stages were evaluated with the same protocol: select the minimum-energy pose from the available candidates, re-dock each public complex with five seeds and retain the minimum-energy pose, then score the selected pose with OpenStructure (success = BiSyRMSD < 1.5 Å and lDDT-PLI > 0.8).
+
+| Evaluation | Stage 1 (ListNet) | Stage 2 (pairwise, merged) |
+| :--- | :---: | :---: |
+| Five-fold CV native-like | 55/131 | 56/113 |
+| Full native-like (direct RMSD < 1.5 Å) | 63/131 | 70/131 |
+| **Official redocking (BiSyRMSD < 1.5 Å, lDDT-PLI > 0.8)** | **72/131 (55.0%)** | **81/131 (61.8%)** |
+| Median BiSyRMSD | 1.28 Å | 1.13 Å |
+| Median lDDT-PLI | 0.866 | 0.895 |
+| Blind SuCOS > 0.55 | 200/400 | 198/400 |
+| Blind median SuCOS | 0.550 | 0.547 |
+
+The stage-2 cross-validation is reported over 113 complexes because 18 fragmented public complexes lack a direct-frame RMSD label; the official evaluation always uses all 131 complexes.
+
+Finally, the merged TxT table was applied to the blind MCS poses, selecting the lowest PoseBusters-valid energy pose for submission 5 without any explicit SuCOS term. This gave 198/400 poses with $\text{SuCOS} > 0.55$ (median 0.547) and 400/400 PoseBusters.
 
 ---
 
@@ -95,7 +114,7 @@ Because the 2vinardo energy is linear in those TxT terms, we computed analytic p
 
 ## 4. Data Use and Caveats
 
-Only public PDB entries, the challenge inputs, and public tools were used. No test-set structure, label, or per-compound score entered any step. Our scoring function was not re-trained or refined for this challenge.
+Only public PDB entries, the challenge inputs, and public tools were used. No test-set structure, label, or per-compound score entered any step. The scoring function was refined only against the 131 public complexes and public data; no blind structure, label, or per-compound score was used in training or selection. As an external control, the merged table gave 378/513 redocking successes at 2.0 Å on the PoseBusters/Astex set versus 382/513 for stock 2vinardo, so the improvement is specific to the Zika NS2B–NS3 series.
 
 ---
 
@@ -107,4 +126,4 @@ Only public PDB entries, the challenge inputs, and public tools were used. No te
 | **S2** | per-ligand MCS template | top-energy model | 37% | 174/400 | 0.514 | 40.5% |
 | **S3** | per-ligand MCS template | SuCOS-based pose selection (0.5 kcal window) | 53% | 203/400 | 0.553 | 51.0% |
 | **S4** | per-ligand MCS template | SuCOS-based pose selection with $E - 5 \cdot \text{SuCOS}$ | 65% | 216/400 | 0.566 | ? |
-| **S5** | per-ligand MCS template | finetuned scoring function | 55% | 200/400 | 0.550 | ? |
+| **S5** | per-ligand MCS template | merged two-stage atom-pair scoring refinement | 62% | 198/400 | 0.547 | ? |
