@@ -129,6 +129,6 @@ Only public PDB entries, the challenge inputs, and public tools were used. No te
 | **S1** | single 29HN | lowest energy across 20 seeds | 41/123 (33.3%) | 133/400 | 0.460 | 36.5% |
 | **S2** | per-ligand MCS template | top-energy model | 41/123 (33.3%) | 174/400 | 0.514 | 40.5% |
 | **S3** | per-ligand MCS template | SuCOS-based pose selection (0.5 kcal window) | 68/123 (55.3%) | 203/400 | 0.553 | 51.0% |
-| **S4** | per-ligand MCS template | SuCOS-based pose selection with $E - 5 \cdot \text{SuCOS}$ | 68/123 (55.3%) | 216/400 | 0.566 | ? |
-| **S5** | per-ligand MCS template | merged two-stage atom-pair scoring refinement | 72/123 (58.5%) | 198/400 | 0.547 | ? |
+| **S4** | per-ligand MCS template | SuCOS-based pose selection with $E - 5 \cdot \text{SuCOS}$ | 68/123 (55.3%) | 216/400 | 0.566 | 51.0% |
+| **S5** | per-ligand MCS template | merged two-stage atom-pair scoring refinement | 72/123 (58.5%) | 198/400 | 0.547 | 51.0% |
 | **S6** | per-ligand MCS template | cumulative-pool atom-pair BFGS refinement | **78/123 (63.4%)** | **201/400** | **0.551** | ? |
