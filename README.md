@@ -132,3 +132,7 @@ Only public PDB entries, the challenge inputs, and public tools were used. No te
 | **S4** | per-ligand MCS template | SuCOS-based pose selection with $E - 5 \cdot \text{SuCOS}$ | 68/123 (55.3%) | 216/400 | 0.566 | 51.0% |
 | **S5** | per-ligand MCS template | merged two-stage atom-pair scoring refinement | 72/123 (58.5%) | 198/400 | 0.547 | 51.0% |
 | **S6** | per-ligand MCS template | cumulative-pool atom-pair BFGS refinement | **78/123 (63.4%)** | **201/400** | **0.551** | ? |
+
+S6 results:
+Rank Username Success Rate (%) Submitted  Model Report Link LDDT-PLI (mean) BiSyRMSD (mean) LDDT-LP (mean) Successes PoseBusters Successes LDDT-PLI Successes BiSyRMSD Successes Proprietary Data Open Code
+68 Vinardock_team 51 2026-12-11 14:10 UTC link 0.7341  2.9285 0.9626 102 198 118 102 No Yes
