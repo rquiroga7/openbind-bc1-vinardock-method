@@ -99,6 +99,46 @@ The sawtooth trajectory increases from the submission-5 fresh-dock baseline of *
 
 For the blind submission, the MCS template/box selection is restricted to the 123 single-copy orthosteric complexes. Two blind compounds that previously matched non-orthosteric templates (`blind_challenge_020`, `blind_challenge_034`) were re-docked into their orthosteric replacements (`7IAN_A1B_B202`, `9RM7_A1J_B202`). The final submission selects the lowest PoseBusters-valid energy pose for each ligand and contains no explicit SuCOS term. It passes 400/400 PoseBusters, 400/400 challenge validation, and 400/400 atom/graph audit, with **201/400 SuCOS > 0.55** (median 0.551).
 
+### 2.7. Submission 7 — LOO-regime scoring refinement
+
+Submission 7 changes the training regime rather than the docking box. The blind
+protocol uses an analogue receptor and a template-centred box, so the scoring
+function was fitted on a **5-seed leave-one-out pool** built in exactly that
+regime: 123 queries, each docked into its LOO template receptor and 25 Å
+MCS-centred box with the S6 table.
+
+The 900 TxT parameters were refitted with a harmonic quadratic restraint around
+the original table, in relative units, without a hard 20% cap. The selected fit
+has 21 parameters above 10% change and only 1 above 20% (maximum 21.7%).
+
+Fresh LOO re-docking with the fitted table gives **55/123 official** (BiSyRMSD
+< 1.5 Å and lDDT-PLI > 0.8), compared with **41/123** for the S6 table on the
+same LOO benchmark. The blind set was then re-docked with the same table into
+the 123-template boxes. Submission 7 reaches **214/400 SuCOS > 0.55**
+(median 0.564) with **400/400 PoseBusters**, 400/400 validator and 400/400
+atom/graph audit.
+
+The LOO benchmark is the public proxy that matches the blind deployment regime;
+the native-centred 123 redocking result is not used to select submission 7.
+
+### 2.8. Submission 8 — compliant LOO-regime refinement
+
+Submission 7’s harmonic restraint was centred on the S6 table rather than the
+original 2vinardo table. Measured against the original table, 71 S7 parameters
+exceeded the intended 20% limit even though the S7 fitting report showed only
+one. Submission 8 corrects this.
+
+The first S8 candidate projects every S7 parameter into the ±20% box around the
+original table. This is fully compliant for the 20% limit (0 parameters above
+20%) and gives **56/123 fresh LOO official**, close to S7’s 55/123. The current
+S8 work targets ≥55/123 while keeping almost no parameter above 20%; the blind
+package was then built from a sparse variant that removes projected changes
+below 0.01 in absolute TxT units. The sparse table keeps 222 parameters, has 0
+parameters above 20% (214 above 10%), and reaches **56/123 fresh LOO official**.
+The blind 400 were re-docked with this table: submission 8 reaches **217/400
+SuCOS > 0.55** (median 0.567) with 400/400 PoseBusters, 400/400 validator and
+400/400 atom/graph audit.
+
 ---
 
 ## 3. Programs
@@ -122,7 +162,7 @@ Only public PDB entries, the challenge inputs, and public tools were used. No te
 
 ## 5. Results
 
-| Submission | Receptor/Pocket | Pose Rule | Pub Redock | Blind SuCOS > 0.55 | Median Blind SuCOS | Leaderboard Success % |
+| Submission | Receptor/Pocket | Pose Rule | Pub Redock | SuCOS > 0.55 | Median SuCOS | Leaderboard Success % |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
 | **S1** | single 29HN | lowest energy across 20 seeds | 41/123 (33.3%) | 133/400 | 0.460 | 36.5% |
 | **S2** | per-ligand MCS template | top-energy model | 41/123 (33.3%) | 174/400 | 0.514 | 40.5% |
@@ -130,3 +170,7 @@ Only public PDB entries, the challenge inputs, and public tools were used. No te
 | **S4** | per-ligand MCS template | SuCOS-based pose selection with $E - 5 \cdot \text{SuCOS}$ | 68/123 (55.3%) | 216/400 | 0.566 | 51.0% |
 | **S5** | per-ligand MCS template | merged two-stage atom-pair scoring refinement | 72/123 (58.5%) | 198/400 | 0.547 | 51.0% |
 | **S6** | per-ligand MCS template | cumulative-pool atom-pair BFGS refinement | **78/123 (63.4%)** | **201/400** | **0.551** | 50.5% |
+| **S7** | per-ligand MCS template | LOO-regime harmonic scoring function refinement | LOO **55/123 (44.7%)** | **214/400** | **0.564** | 59.5% |
+| **S8** | per-ligand MCS template | compliant LOO-regime scoring function refinement | LOO **56/123 (45.5%)** | **217/400** | **0.567** | ? |
+
+The S1–S4 “Pub Redock” values are pose-selection results on the default 20-pose redock pool (S2 is the MCS leave-one-out docking result). S5–S6 are fresh five-seed re-docking evaluations with the fitted table. The two groups use different protocols and are not directly comparable. S7-S8 move to using LOO public redocking as a success metric for refining scoring function instead of normal re-docking of each ligand on its own receptor.
