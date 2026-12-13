@@ -171,6 +171,6 @@ Only public PDB entries, the challenge inputs, and public tools were used. No te
 | **S5** | per-ligand MCS template | merged two-stage atom-pair scoring refinement | 72/123 (58.5%) | 198/400 | 0.547 | 51.0% |
 | **S6** | per-ligand MCS template | cumulative-pool atom-pair BFGS refinement | **78/123 (63.4%)** | **201/400** | **0.551** | 50.5% |
 | **S7** | per-ligand MCS template | LOO-regime harmonic scoring function refinement | LOO **55/123 (44.7%)** | **214/400** | **0.564** | 59.5% |
-| **S8** | per-ligand MCS template | compliant LOO-regime scoring function refinement | LOO **56/123 (45.5%)** | **217/400** | **0.567** | ? |
+| **S8** | per-ligand MCS template | compliant LOO-regime scoring function refinement | LOO **56/123 (45.5%)** | **217/400** | **0.567** | 57.5% |
 
 The S1–S4 “Pub Redock” values are pose-selection results on the default 20-pose redock pool (S2 is the MCS leave-one-out docking result). S5–S6 are fresh five-seed re-docking evaluations with the fitted table. The two groups use different protocols and are not directly comparable. S7-S8 move to using LOO public redocking as a success metric for refining scoring function instead of normal re-docking of each ligand on its own receptor.
