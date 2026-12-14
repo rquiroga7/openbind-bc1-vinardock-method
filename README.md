@@ -177,16 +177,16 @@ Only public PDB entries, the challenge inputs, and public tools were used. No te
 
 ## 5. Results
 
-| Submission | Receptor/Pocket | Pose Rule | Pub Redock | SuCOS > 0.55 | Median SuCOS | Leaderboard Success % |
+| Submission | Receptor/Pocket | Pose Rule | PUB redock /123 | LOO native /123 | SuCOS >0.70 | Leaderboard |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| **S1** | single 29HN | lowest energy across 20 seeds | 41/123 (33.3%) | 133/400 | 0.460 | 36.5% |
-| **S2** | per-ligand MCS template | top-energy model | 41/123 (33.3%) | 174/400 | 0.514 | 40.5% |
-| **S3** | per-ligand MCS template | SuCOS-based pose selection (0.5 kcal window) | 68/123 (55.3%) | 203/400 | 0.553 | 51.0% |
-| **S4** | per-ligand MCS template | SuCOS-based pose selection with $E - 5 \cdot \text{SuCOS}$ | 68/123 (55.3%) | 216/400 | 0.566 | 51.0% |
-| **S5** | per-ligand MCS template | merged two-stage atom-pair scoring refinement | 72/123 (58.5%) | 198/400 | 0.547 | 51.0% |
-| **S6** | per-ligand MCS template | cumulative-pool atom-pair BFGS refinement | **78/123 (63.4%)** | **201/400** | **0.551** | 50.5% |
-| **S7** | per-ligand MCS template | LOO-regime harmonic scoring function refinement | LOO **55/123 (44.7%)** | **214/400** | **0.564** | 59.5% |
-| **S8** | per-ligand MCS template | compliant LOO-regime scoring function refinement | LOO **56/123 (45.5%)** | **217/400** | **0.567** | 57.5% |
-| **S9** | per-ligand MCS template | top-5 MCS receptors scoring function refinement | LOO **59/123 (%)** | **207/400** | **0.** | 56.0% |
+| **S1** | single 29HN | lowest energy across 20 seeds | 41/123 (33.3%) | — | 29/400 | 36.5% |
+| **S2** | per-ligand MCS template | top-energy model | 41/123 (33.3%) | 41/123 (33.3%) | 61/400 | 40.5% |
+| **S3** | per-ligand MCS template | SuCOS-based pose selection (0.5 kcal window) | 68/123 (55.3%) | — | 76/400 | 51.0% |
+| **S4** | per-ligand MCS template | SuCOS-based pose selection with $E - 5 \cdot \text{SuCOS}$ | 68/123 (55.3%) | — | 76/400 | 51.0% |
+| **S5** | per-ligand MCS template | merged two-stage atom-pair scoring refinement | 72/123 (58.5%) | 53/123 (43.1%) | 72/400 | 51.0% |
+| **S6** | per-ligand MCS template | cumulative-pool atom-pair BFGS refinement | **78/123 (63.4%)** | 53/123 (43.1%) | 73/400 | 50.5% |
+| **S7** | per-ligand MCS template | LOO-regime harmonic TxT refinement | **78/123 (63.4%)** | 55/123 (44.7%) | **92/400** | **59.5%** |
+| **S8** | per-ligand MCS template | compliant LOO-regime TxT refinement | 74/123 (60.2%) | 56/123 (45.5%) | 91/400 | 57.5% |
+| **S9** | per-ligand MCS template | top-5 templates, median-centred selection | 78/123 (63.4%) | **59/123 (48.0%)** | 77/400 | 56.0% |
 
 The S1–S4 “Pub Redock” values are pose-selection results on the default 20-pose redock pool (S2 is the MCS leave-one-out docking result). S5–S6 are fresh five-seed re-docking evaluations with the fitted table. The two groups use different protocols and are not directly comparable. S7-S8 move to using LOO public redocking as a success metric for refining scoring function instead of normal re-docking of each ligand on its own receptor.
