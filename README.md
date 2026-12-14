@@ -139,6 +139,21 @@ The blind 400 were re-docked with this table: submission 8 reaches **217/400
 SuCOS > 0.55** (median 0.567) with 400/400 PoseBusters, 400/400 validator and
 400/400 atom/graph audit.
 
+
+### 2.9. Submission 9 — top-5 MCS receptors with centred selection
+
+Submission 9 docks each blind ligand into its five best MCS template receptors
+and selects one pose by **median-centred vinardock energy**: for each ligand and
+template, the median pose energy is subtracted, then the lowest centred energy
+across the five templates is chosen. The S7 TxT table is used for every run.
+
+On the fresh top-5 LOO benchmark this reaches **59/123 official** (60 native),
+above S7’s 55/123 and S8’s 56/123. The blind package passes 400/400
+PoseBusters, 400/400 validator and 400/400 atom/graph audit, and reaches
+**207/400 SuCOS > 0.55** (median 0.557). The live leaderboard result is
+**56.0%**, so the LOO gain did not translate into a leaderboard gain; S7
+remains the best submission at 59.5%.
+
 ---
 
 ## 3. Programs
@@ -172,5 +187,6 @@ Only public PDB entries, the challenge inputs, and public tools were used. No te
 | **S6** | per-ligand MCS template | cumulative-pool atom-pair BFGS refinement | **78/123 (63.4%)** | **201/400** | **0.551** | 50.5% |
 | **S7** | per-ligand MCS template | LOO-regime harmonic scoring function refinement | LOO **55/123 (44.7%)** | **214/400** | **0.564** | 59.5% |
 | **S8** | per-ligand MCS template | compliant LOO-regime scoring function refinement | LOO **56/123 (45.5%)** | **217/400** | **0.567** | 57.5% |
+| **S9** | per-ligand MCS template | top-5 MCS receptors scoring function refinement | LOO **59/123 (%)** | **207/400** | **0.** | 56.0% |
 
 The S1–S4 “Pub Redock” values are pose-selection results on the default 20-pose redock pool (S2 is the MCS leave-one-out docking result). S5–S6 are fresh five-seed re-docking evaluations with the fitted table. The two groups use different protocols and are not directly comparable. S7-S8 move to using LOO public redocking as a success metric for refining scoring function instead of normal re-docking of each ligand on its own receptor.
