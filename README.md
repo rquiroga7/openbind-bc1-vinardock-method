@@ -166,6 +166,21 @@ more than 10% were ablated back to default; accepted changes were midpointed and
 tested for full reversal one parameter at a time; a final midpoint scan and
 greedy restoration gave pruned4-restored. It changes 124 of 900 parameters (13.8%).
 
+### 2.1. Submission 11 — Refinement based on S10
+Submission 11 refines the scoring function on a fresh five-seed top-5 LOO pose pool, 
+where each query is docked against its five nearest MCS template receptors; training 
+uses within-template native-vs-decoy and SuCOS>0.70 ranking losses, with a harmonic 
+restraint centred on S10 at harm=1. Unlike S7–S8, which trained on top-1 LOO, and S9, 
+which used the S7 table with top-5 template selection, S11 uses the top-5 pool to 
+tune the parameters while keeping single-template, lowest-energy valid pose selection 
+for the blind submission. The fitted table was then pruned toward the original 2vinardo 
+parameters in four relative-change buckets, with every midpoint/restore trial freshly 
+re-docked on both the top-1 LOO and 400-ligand blind pools and accepted only if it 
+preserved S11-level performance (top-1 official ≥76/123, blind SuCOS >0.70 ≥110/400). 
+The final pruned S11 table has relative L2 distance 11.98% from the original scoring 
+function and achieves fresh scores of top-1 LOO 76/123 (77/123 after the final scan), 
+top-5 LOO 77/123, PUB redocking 81/123, and blind SuCOS >0.70 112/400.
+
 ---
 
 ## 3. Programs
@@ -201,5 +216,6 @@ Only public PDB entries, the challenge inputs, and public tools were used. No te
 | **S8** | per-ligand MCS template | compliant LOO-regime TxT refinement | 74/123 (60.2%) | 56/123 (45.5%) | 91/400 | 57.5% |
 | **S9** | per-ligand MCS template | top-5 templates, median-centred selection | 78/123 (63.4%) | **59/123 (48.0%)** | 77/400 | 56.0% |
 | **S10** | per-ligand MCS template | multi-task native + SuCOS TxT refinement (pruned, harm-0.25 reversals) | **79/123 (64.2%)** | 57/123 (46.3%) | **93/400** | 61% |
+| **S11** | per-ligand MCS template | top-5 LOO multi-task native + scoring refinement (S10-centred, pruned) | **81/123 (65.9%)** | 77/123 (62.6%) | **112/400** | ? |
 
 The S1–S4 “Pub Redock” values are pose-selection results on the default 20-pose redock pool (S2 is the MCS leave-one-out docking result). S5–S6 are fresh five-seed re-docking evaluations with the fitted table. The two groups use different protocols and are not directly comparable. S7-S8 move to using LOO public redocking as a success metric for refining scoring function instead of normal re-docking of each ligand on its own receptor. S9 extends this LOO protocol to the top-5 MCS templates with median-centred pose selection while keeping the S7 table, but did not produce positive results. S10 trains a multi-task native + SuCOS scoring function on the top-1 LOO pool, wiwth harmonic restraints to avoid overfitting, while optimizing public redocking (79/123), LOO redocking (57/123), and fresh blind SuCOS >0.70 (93/400) as measured against public ligands.
