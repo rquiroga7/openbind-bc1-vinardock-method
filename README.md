@@ -219,8 +219,9 @@ Only public PDB entries, the challenge inputs, and public tools were used. No te
 | **S7** | per-ligand MCS template | LOO-regime harmonic TxT refinement | **78/123 (63.4%)** | 55/123 (44.7%) | **92/400** | **59.5%** |
 | **S8** | per-ligand MCS template | compliant LOO-regime TxT refinement | 74/123 (60.2%) | 56/123 (45.5%) | 91/400 | 57.5% |
 | **S9** | per-ligand MCS template | top-5 templates, median-centred selection | 78/123 (63.4%) | **59/123 (48.0%)** | 77/400 | 56.0% |
-| **S10** | per-ligand MCS template | multi-task native + SuCOS TxT refinement (pruned, harm-0.25 reversals) | **79/123 (64.2%)** | 57/123 (46.3%) | **93/400** | 61% |
-| **S11** | per-ligand MCS template | top-5 LOO multi-task native + scoring refinement (S10-centred, pruned) | **81/123 (65.9%)** | 77/123 (62.6%) | **112/400** | 61% |
-| **S12** | per-ligand MCS template | S10 pruned scoring function + neutral-amine ligand preparation | 78/123 (63.4%) | 57/123 (46.3%) | 96/400 | ? |
+| **S10** | per-ligand MCS template | multi-task native + SuCOS TxT refinement (pruned, harm-0.25 reversals) | **79/123 (64.2%)** | 57/123 (46.3%) | **93/400** | 61.0% |
+| **S11** | per-ligand MCS template | top-5 LOO multi-task native + scoring refinement (S10-centred, pruned) | **81/123 (65.9%)** | 77/123 (62.6%) | **112/400** | 61.0% |
+| **S12** | per-ligand MCS template | S10 pruned scoring function + neutral-amine ligand preparation | 78/123 (63.4%) | 57/123 (46.3%) | 96/400 | 59.0% |
+| **S13** | Return to S10
 
 The S1–S4 “Pub Redock” values are pose-selection results on the default 20-pose redock pool (S2 is the MCS leave-one-out docking result). S5–S6 are fresh five-seed re-docking evaluations with the fitted table. The two groups use different protocols and are not directly comparable. S7-S8 move to using LOO public redocking as a success metric for refining scoring function instead of normal re-docking of each ligand on its own receptor. S9 extends this LOO protocol to the top-5 MCS templates with median-centred pose selection while keeping the S7 table, but did not produce positive results. S10 trains a multi-task native + SuCOS scoring function on the top-1 LOO pool, wiwth harmonic restraints to avoid overfitting, while optimizing public redocking (79/123), LOO redocking (57/123), and fresh blind SuCOS >0.70 (93/400) as measured against public ligands.
